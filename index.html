@@ -155,7 +155,7 @@ input.field:focus{outline:none;border-color:var(--gold)}
 @media (max-width:640px){.cook{grid-template-columns:1fr}}
 .stage{border-radius:20px;padding:22px;background:var(--card);border:2px solid rgba(255,255,255,.12);text-align:center;transition:.4s;opacity:.45}
 .stage.on{opacity:1;border-color:var(--gold);transform:translateY(-4px)}
-.stage .em{font-size:52px}
+.stage img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;margin-bottom:12px}
 .stage .price{font-family:var(--serif);font-size:40px;color:var(--gold2);font-weight:900}
 .stage p{font-size:20px;color:var(--muted);margin:6px 0 0}
 
@@ -236,18 +236,18 @@ input.field:focus{outline:none;border-color:var(--gold)}
 .curtain{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,var(--gold),var(--amber));transform:translateY(100%);pointer-events:none;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(34px,5vw,64px);color:var(--ink);font-weight:900}
 
 /* timeline */
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px;position:relative}
-@media (max-width:1000px){.tl{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.tl{grid-template-columns:1fr}}
+.tl{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px;position:relative}
+@media (max-width:700px){.tl{grid-template-columns:1fr}}
 .ms{border:2px solid rgba(255,255,255,.14);background:var(--card);border-radius:22px;overflow:hidden;text-align:left;color:var(--text);padding:0;transition:.3s}
 .ms img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .ms .b{padding:18px 20px}
 .ms .d{font-size:20px;color:var(--gold);font-weight:700}
 .ms h3{font-size:26px;margin:2px 0 6px}
-.ms .more{font-size:20px;color:var(--muted);display:none}
+.ms .more{font-size:20px;color:var(--muted);display:none;margin-top:14px;line-height:1.75}
 .ms.on{border-color:var(--gold);transform:translateY(-4px)}
 .ms.on .more{display:block}
-.ms .more b{color:#fff2d0}
+.ms .more p{margin:0 0 14px}
+.ms .more b{display:block;color:var(--gold2);font-size:20px;margin-bottom:2px}
 
 /* commit + seat */
 .commit{display:grid;gap:12px;margin:20px 0}
@@ -306,6 +306,15 @@ footer .small{color:var(--muted)}
 .fc.on .mine{background:var(--red);border-color:var(--red);color:#fff}
 @media (max-width:640px){#painGrid{grid-template-columns:1fr!important}.fc{min-height:480px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+.flip .bk .back-hint{margin-top:auto;font-size:20px;font-weight:900;color:#7a3d0a;border:2px dashed #1f6a6f;border-radius:12px;padding:8px 12px}
+.flip .bk .tag{margin-top:12px}
+.ff .tick{cursor:pointer}
+.stagemap{background:#081416;border-bottom:1px solid var(--line);padding:22px 0}
+.stagemap .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.stagemap a{font-size:20px;color:var(--text);text-decoration:none;border:1px solid rgba(240,184,74,.45);border-radius:999px;padding:8px 16px;background:var(--card)}
+.stagemap a:hover{border-color:var(--gold);color:var(--gold2)}
+.stagemap .ab{font-family:var(--serif);font-weight:900;font-size:30px;color:#ff7a6c}
+.stagemap .ab.b{color:#8fb0ff}
 </style>
 </head>
 <body>
@@ -343,11 +352,17 @@ footer .small{color:var(--muted)}
   </div>
 </header>
 
+<nav class="stagemap" aria-label="關卡地圖"><div class="wrap">
+  <span class="ab">A</span>
+  <a href="#s1">第一關 建立身份</a><a href="#s2">第二關 A 點</a><a href="#s3">第三關 B 點</a><a href="#s4">第四關 差距與自己搭橋</a><a href="#s5">第五關 三塊拼圖</a><a href="#s6">第六關 為什麼是 BNI</a><a href="#s7">第七關 為什麼是大樹</a><a href="#s8">第八關 過橋路線圖</a><a href="#s9">最終關 承諾與席位</a>
+  <span class="ab b">B</span>
+</div></nav>
+
 <main>
 <!-- LEVEL 1: choose role -->
 <section class="level" id="s1">
   <div class="wrap">
-    <div class="eyebrow"><b>第 1 關</b> 建立你的冒險者</div>
+    <div class="eyebrow"><b>第一關</b> 建立你的冒險者</div>
     <h2 class="rise">先告訴我，你是做什麼的？</h2>
     <p class="lead rise">接下來每一關，都會換成「你的」行業來說。</p>
     <div class="chips" id="roleChips"></div>
@@ -364,7 +379,7 @@ footer .small{color:var(--muted)}
     <div class="split rev">
       <div class="frame rise"><img src="img/a_point.jpg?v=20261108" alt="深夜獨自在辦公室身兼數職的創業者" loading="lazy"></div>
       <div>
-        <div class="eyebrow"><b>第 2 關</b> 問題一：你現在處於什麼階段？</div>
+        <div class="eyebrow"><b>第二關</b> 問題一：你現在處於什麼階段？</div>
         <h2 class="rise">歡迎來到 <span style="color:#ff7a6c">A 點</span></h2>
         <p class="lead rise">多數<span class="who">企業主</span>卡住，早就不是「專業不夠」，而是<strong style="color:#fff">缺少把專業變成穩定、高價值客源的系統</strong>。下面 16 張牌卡，點一下翻面，哪幾張說中了你？（可複選）</p>
       </div>
@@ -383,7 +398,7 @@ footer .small{color:var(--muted)}
 <!-- LEVEL 3: B point -->
 <section class="level" id="s3">
   <div class="wrap">
-    <div class="eyebrow"><b>第 3 關</b> 問題二：你想到達什麼樣的狀態？</div>
+    <div class="eyebrow"><b>第三關</b> 問題二：你想到達什麼樣的狀態？</div>
     <h2 class="rise">對岸那座城，叫做 <span style="color:#8fb0ff">B 點</span></h2>
     <p class="lead rise">B 點不只是營收翻倍，而是一種<strong style="color:#fff">可預期、有尊嚴、還有時間過生活</strong>的經營狀態。選出你最想要的（可複選）。</p>
     <div class="grid g2" style="margin-top:36px" id="visionGrid"></div>
@@ -403,7 +418,7 @@ footer .small{color:var(--muted)}
 <!-- LEVEL 4: gap + solo bridge -->
 <section class="level" id="s4">
   <div class="wrap">
-    <div class="eyebrow"><b>第 4 關</b> 問題三：為什麼你還沒辦法自己達成？</div>
+    <div class="eyebrow"><b>第四關</b> 問題三：為什麼你還沒辦法自己達成？</div>
     <h2 class="rise">中間，是一道巨大的差距</h2>
     <div class="diagram rise" aria-label="A 點到 B 點的任務圖：目前的狀態、想要的狀態、巨大的差距、缺少的拼圖">
       <svg class="desk" viewBox="0 0 1000 380" role="img">
@@ -437,7 +452,7 @@ footer .small{color:var(--muted)}
         <div class="energy"><span>體力</span><div class="meter"><i id="energy"></i></div><span id="energyN">100</span></div>
         <div class="planks" id="planks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="tries" id="tries"></div>
-        <div class="toast" id="toast">點一個你試過的方法，看看能不能過橋。</div>
+        <div class="toast" id="toast">點一個你試過的方法，看看能不能過橋。再點一次同一個，就取消。</div>
       </div>
     </div>
 
@@ -445,9 +460,9 @@ footer .small{color:var(--muted)}
       <h3>💡 不是你不夠努力。是你一直在「賣更多青江菜」。</h3>
       <p>點一下，看同一把青菜的價值怎麼變：</p>
       <div class="cook" id="cook">
-        <button class="stage on" data-i="0"><div class="em">🌱</div><div class="price">20 元</div><p>菜籽：一堆資訊與理論。<br>市面上的課程多半只賣這個。</p></button>
-        <button class="stage" data-i="1"><div class="em">🥬</div><div class="price">40 元</div><p>生鮮青菜：再努力包裝，<br>頂多賣到 45 元。</p></button>
-        <button class="stage" data-i="2"><div class="em">🍲</div><div class="price">數倍～數十倍</div><p>熱騰騰端上桌的料理：<br>客人要的是「結果」。</p></button>
+        <button class="stage on" data-i="0"><img src="img/cook_20.jpg?v=20261108" alt="菜籽：一包散落的種子，旁邊冒出一株小苗"><div class="price">20 元</div><p>菜籽：一堆資訊與理論。<br>市面上的課程多半只賣這個。</p></button>
+        <button class="stage" data-i="1"><img src="img/cook_40.jpg?v=20261108" alt="一把新鮮青江菜，平價陳列在市場的竹籃裡"><div class="price">40 元</div><p>生鮮青菜：再努力包裝，<br>頂多賣到 45 元。</p></button>
+        <button class="stage" data-i="2"><img src="img/cook_x10.jpg?v=20261108" alt="一盤熱騰騰的蒜炒青江菜，擺在餐桌上"><div class="price">數倍～數十倍</div><p>熱騰騰端上桌的料理：<br>客人要的是「結果」。</p></button>
       </div>
       <div class="split" style="margin-top:30px">
         <div class="frame"><img src="img/bokchoy.jpg?v=20261108" alt="菜籽、生鮮青江菜、熱炒青江菜三階段" loading="lazy"></div>
@@ -465,7 +480,7 @@ footer .small{color:var(--muted)}
 <!-- LEVEL 5: three missing pieces -->
 <section class="level" id="s5">
   <div class="wrap">
-    <div class="eyebrow"><b>第 5 關</b> 收集缺少的拼圖</div>
+    <div class="eyebrow"><b>第五關</b> 收集缺少的拼圖</div>
     <h2 class="rise">你差的，是這三塊拼圖</h2>
     <div class="split" style="margin:20px 0 36px">
       <div><p class="lead rise">系統你可以自己搞、產品你可以自己研發。<br>但有三件事，<strong style="color:#fff">再厲害的人也沒辦法靠自己一個人完成</strong>。翻開三張卡，把拼圖收進背包。</p></div>
@@ -477,21 +492,21 @@ footer .small{color:var(--muted)}
         <div class="bk"><h3>客戶在哪裡？</h3>
           <p>團隊裡的會員夥伴，本身就是客戶群：協會會長、社團社長、理事長……他們在任時能拍板，卸任後也能推薦繼任者。</p>
           <p>關鍵是：他們得先<strong>懂你能解決什麼問題</strong>，才知道為什麼要把客戶介紹給你。</p>
-          <div class="tag">✓ 已收進背包</div></div>
+          <div class="back-hint">↩ 再點一下，回去看圖片</div><div class="tag">✓ 已收進背包</div></div>
       </div></button>
       <button class="flip" data-p="2"><div class="in">
         <div class="f pic"><img src="img/puzzle_talent.jpg?v=20261108b" alt="拼圖二的插畫" width="1000" height="1000" decoding="async"><div class="cap"><h3>拼圖二</h3><p>點我翻開</p></div></div>
         <div class="bk"><h3>人才在哪裡？</h3>
           <p>每一位人才，都是自己花了三年、五年、甚至二十年練出來的專業。</p>
           <p>能把他們「請到身邊」，你才消化得了接下來的大案子——這是最重要的資源。</p>
-          <div class="tag">✓ 已收進背包</div></div>
+          <div class="back-hint">↩ 再點一下，回去看圖片</div><div class="tag">✓ 已收進背包</div></div>
       </div></button>
       <button class="flip" data-p="3"><div class="in">
         <div class="f pic"><img src="img/puzzle_mentor.jpg?v=20261108b" alt="拼圖三的插畫" width="1000" height="1000" decoding="async"><div class="cap"><h3>拼圖三</h3><p>點我翻開</p></div></div>
         <div class="bk"><h3>伯樂在哪裡？</h3>
           <p>有信任基礎的伯樂，在你想做一件事時會說：「好，我們成軍。」</p>
           <p>有人很會找人、有人做行銷、有人有資源，大家一分工，事情很快就成了。</p>
-          <div class="tag">✓ 已收進背包</div></div>
+          <div class="back-hint">↩ 再點一下，回去看圖片</div><div class="tag">✓ 已收進背包</div></div>
       </div></button>
     </div>
     <div class="result panel" id="puzzleResult">
@@ -505,7 +520,7 @@ footer .small{color:var(--muted)}
 <!-- LEVEL 6: why BNI -->
 <section class="level" id="s6">
   <div class="wrap">
-    <div class="eyebrow"><b>第 6 關</b> 問題四之一：為什麼是 BNI？</div>
+    <div class="eyebrow"><b>第六關</b> 問題四之一：為什麼是 BNI？</div>
     <h2 class="rise">一座結構最嚴謹的引薦大橋</h2>
     <p class="lead rise">點畫面上發光的點，看看一場 BNI 晨會裡到底在發生什麼。</p>
     <div class="spotWrap rise" id="spotWrap" style="margin-top:28px">
@@ -515,8 +530,8 @@ footer .small{color:var(--muted)}
 
     <div class="stats" id="stats">
       <div class="stat"><div class="n" data-to="40">40</div><div class="l">年全球驗證的引薦系統</div></div>
-      <div class="stat"><div class="n" data-to="1">1</div><div class="l">每個專業類別只有一席</div></div>
-      <div class="stat"><div class="n" data-to="60">60</div><div class="l">秒，每週讓全場替你精準轉述</div></div>
+      <div class="stat"><div class="n" data-to="1">1</div><div class="l">一個專業類別，只有一個代表</div></div>
+      <div class="stat"><div class="n" data-to="30">30</div><div class="l">秒，每週讓全場替你精準轉述</div></div>
       <div class="stat"><div class="n" data-to="100" data-plus="+">100+</div><div class="l">位區域內各行各業老闆</div></div>
     </div>
 
@@ -541,15 +556,14 @@ footer .small{color:var(--muted)}
 <!-- LEVEL 7: why coach -->
 <section class="level" id="s7">
   <div class="wrap">
-    <div class="eyebrow"><b>第 7 關</b> 問題四之二：為什麼是你？為什麼是大樹教練？</div>
+    <div class="eyebrow"><b>第七關</b> 問題四之二：為什麼是你？為什麼是大樹教練？</div>
     <h2 class="rise">全台灣很多 BNI，為什麼是我們？</h2>
     <div class="split" style="margin-top:30px">
       <div class="frame rise"><img src="img/big_tree.jpg?v=20261108" alt="一棵大榕樹下聚集的顧問與專業人士團隊，教練伸手迎接新夥伴" loading="lazy"></div>
       <div>
-        <div class="reason rise"><div class="num">1</div><div><h3>真的有一支顧問師天團</h3><p>不是空口說資源。我們有真正遇得到、聊得上、願意出手的顧問與各領域高手，一起組成<a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a>。</p></div></div>
-        <div class="reason rise"><div class="num">2</div><div><h3>我們擁有一整個區域數百位人才軍火庫，並且大量使用 AI 來作為輔助。</h3><p>人脈資源是整個區域的規模，再加上 AI 協助，持續傳遞你的資訊——夥伴越懂你，才越敢把客戶交給你。</p></div></div>
+        <div class="reason rise"><div class="num">1</div><div><h3>真的有一支顧問師天團</h3><p>不是空口說資源。我們有真正遇得到、聊得上、願意出手的顧問與各領域高手，一起組成<a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團</a>。</p></div></div>
+        <div class="reason rise"><div class="num">2</div><div><h3>我們擁有一整個區域數百位人才軍火庫，並且大量使用 AI 來作為輔助。</h3><p>人脈資源是整個區域的規模，再加上 AI 協助，持續傳遞你的資訊——夥伴越懂你，才越敢把客戶交給你。</p><p>完整名單與各領域高手，都在<a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">人才軍火庫</a>。</p></div></div>
         <div class="reason rise"><div class="num">3</div><div><h3>只做「你的」事業，不做虛的</h3><p>我們不叫你來做別人的事業。你來這裡，是讓一整個團隊陪你發展你的事業、你的夢想。真心誠意，不是虛無縹緲。</p></div></div>
-        <div class="reason rise"><div class="num">4</div><div><h3>見過真正的規模，就不會被包裝迷惑</h3><p>在這個框架裡，你會接觸到真正有規模的企業家，眼界被打開，你會更清楚什麼是實在的商務、什麼只是換個包裝。</p></div></div>
       </div>
     </div>
     <div class="reveal" id="reveal">
@@ -566,7 +580,7 @@ footer .small{color:var(--muted)}
 <!-- LEVEL 8: roadmap -->
 <section class="level" id="s8">
   <div class="wrap">
-    <div class="eyebrow"><b>第 8 關</b> 過橋路線圖</div>
+    <div class="eyebrow"><b>第八關</b> 過橋路線圖</div>
     <h2 class="rise">180 天，四段過橋</h2>
     <p class="lead rise">加入不是放你自己摸索。每一段都有系統提供的工具、你要做的行動、和可以檢驗的成果。點開每一站看看。</p>
     <div class="tl" id="tl"></div>
@@ -608,7 +622,7 @@ footer .small{color:var(--muted)}
         <div>
           <h3>🎟️ 下一步：以「貴賓觀察員」身份來看一場晨會</h3>
           <p>親眼看看數十位企業主，如何透過系統化的引薦語言在早晨交換商機；再一起評估：<strong style="color:var(--gold2)">你的專業，是不是我們正在找的那一塊拼圖</strong>。</p>
-          <p style="font-size:20px;color:var(--muted)">每個專業類別只有一席。一旦由同業取得，這扇門可能會關上很長一段時間。</p>
+          <p style="font-size:20px;color:var(--muted)">每個專業類別只有一個代表。一旦由同業取得，這扇門可能會關上很長一段時間。</p>
           <div class="cta">
             <button class="btn" id="copyBtn">📋 複製我的通行證，傳給引薦夥伴</button>
             <a class="btn ghost" href="https://www.bymyway.com/" target="_blank" rel="noopener">認識大樹教練</a>
@@ -628,7 +642,7 @@ footer .small{color:var(--muted)}
     <a href="https://www.tava-ai.com/" target="_blank" rel="noopener">本網頁由 TAVA AI 製作</a>
     <a href="https://www.bymyway.com/" target="_blank" rel="noopener">出品人 大樹教練</a>
     <a href="https://event.bymyway.com/curated/rongtree/" target="_blank" rel="noopener">友善連結 榮樹下</a>
-    <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a>
+    <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">人才軍火庫</a>
   </nav>
   <div class="small">從 A 到 B：過橋任務｜BNI 商務團隊合作方案互動版</div>
 </footer>
@@ -687,7 +701,7 @@ const MILES=[
 ];
 const SPOTS=[
  {x:68,y:36,t:"每週 30 秒商業簡報",d:"每位會員每週有 30 秒，把「我能解決什麼問題、我要找什麼客戶」講清楚。數十位老闆聽懂之後，就能在他們的市場裡替你開口。"},
- {x:8,y:38,t:"一業一席，獨家席位",d:"主廚、律師、醫師、建築師……每個專業類別只允許一位代表。團隊內該領域的需求與引薦，全部流向你，沒有同業內耗。"},
+ {x:8,y:38,t:"一個專業一個代表，獨家席位",d:"主廚、律師、醫師、建築師……每個專業類別只允許一位代表。團隊內該領域的需求與引薦，全部流向你，沒有同業內耗。"},
  {x:22,y:52,t:"嚴格篩選・付出者收穫",d:"必須經過書面申請、資格審查與面試。只想索取的人進不來；先為別人創造價值，別人也會竭力為你引薦。"},
  {x:83,y:18,t:"焦點主題演講",d:"輪到你當主講人時，有 8–10 分鐘深度展示你的事業與重大需求，讓全場真正理解你。"},
  {x:62,y:88,t:"1 對 1 深度對話＋感謝單",d:"會後一對一深聊彼此的商業模式與人脈；成交後用「感謝單」回報，信任與成果都看得見。"}
@@ -727,9 +741,10 @@ PAINS.forEach((p,i)=>{const c=document.createElement("div");c.className="fc";c.t
  c.innerHTML=`<div class="ff front"><img src="img/${p.img}.jpg?v=20261108" alt="${p.t}" width="1254" height="1254" decoding="async"><div class="cap"><h3>${p.t}</h3><span class="hint">👆 點一下翻面</span></div><span class="tick">✓</span></div><div class="ff back"><h3>${p.t}</h3><p>${p.d}</p><p class="cost">⏳ 代價：${p.cost}</p><button type="button" class="mine">✓ 說中我了</button></div>`;
  const img=c.querySelector("img");let tried=0;img.onerror=()=>{if(tried++<2){img.src=`img/${p.img}.jpg?v=20261108&r=${tried}`}};
  const flip=()=>{c.classList.toggle("flipped");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")};
- c.addEventListener("click",e=>{if(e.target.closest(".mine"))return;flip()});
+ c.addEventListener("click",e=>{if(e.target.closest(".mine"))return;if(e.target.closest(".tick")){togglePain(i);return}flip()});
  c.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest(".mine")){e.preventDefault();flip()}});
- c.querySelector(".mine").onclick=e=>{e.stopPropagation();S.pains=S.pains.includes(i)?S.pains.filter(x=>x!==i):[...S.pains,i];save();renderPains()};$("#painGrid").appendChild(c)});
+ c.querySelector(".mine").onclick=e=>{e.stopPropagation();togglePain(i)};$("#painGrid").appendChild(c)});
+function togglePain(i){S.pains=S.pains.includes(i)?S.pains.filter(x=>x!==i):[...S.pains,i];save();renderPains()}
 function renderPains(){
   $$("#painGrid .fc").forEach((b,i)=>{const on=S.pains.includes(i);b.classList.toggle("on",on);b.querySelector(".mine").textContent=on?"✓ 已選：說中我了（再按取消）":"✓ 說中我了"});
   const has=S.pains.length>0;$("#painResult").classList.toggle("show",has);$("#painGo").disabled=!has;
@@ -753,7 +768,12 @@ function renderVision(){
 /* ===== LEVEL 4 ===== */
 TRIES.forEach((t,i)=>{const b=document.createElement("button");b.className="try";b.innerHTML=`<span class="ic">${t.ic}</span>${t.t}`;b.onclick=()=>doTry(i,true);$("#tries").appendChild(b)});
 function doTry(i,anim){
-  if(!S.tries.includes(i)){S.tries.push(i);save()}
+  if(S.tries.includes(i)){
+    S.tries=S.tries.filter(x=>x!==i);save();
+    renderTries(null);$("#toast").textContent="已取消「"+TRIES[i].t+"」，橋板回來了。你可以換個方法再試。";
+    return;
+  }
+  S.tries.push(i);save();
   renderTries(anim?i:null);
 }
 function renderTries(last){
@@ -761,15 +781,15 @@ function renderTries(last){
   const e=100-S.tries.length*13;$("#energy").style.width=Math.max(e,4)+"%";$("#energyN").textContent=Math.max(e,0);
   const pl=$$("#planks span");pl.forEach((s,k)=>s.classList.toggle("fall",k<S.tries.length));
   if(last!=null)$("#toast").textContent=TRIES[last].m;
-  if(S.tries.length>=3){$("#soloResult").classList.add("show");if(S.tries.length===8&&last!=null)$("#toast").textContent="體力歸零。你已經很努力了——問題不在努力，在於你一直「一個人」搭。"}
+  $("#soloResult").classList.toggle("show",S.tries.length>=3);
+  if(S.tries.length===8&&last!=null)$("#toast").textContent="體力歸零。你已經很努力了——問題不在努力，在於你一直「一個人」搭。";
   progress();
 }
 $$("#cook .stage").forEach(b=>b.onclick=()=>{const n=+b.dataset.i;$$("#cook .stage").forEach((s,k)=>s.classList.toggle("on",k<=n))});
 
 /* ===== LEVEL 5 ===== */
-$$("#puzzleGrid .flip").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(!S.pieces.includes(p)){S.pieces.push(p);save()}renderPuzzle()});
+$$("#puzzleGrid .flip").forEach(b=>b.onclick=()=>{const p=+b.dataset.p;if(!S.pieces.includes(p)){S.pieces.push(p);save()}b.classList.toggle("on");renderPuzzle()});
 function renderPuzzle(){
-  $$("#puzzleGrid .flip").forEach(b=>b.classList.toggle("on",S.pieces.includes(+b.dataset.p)));
   $("#puzzleResult").classList.toggle("show",[1,2,3].every(x=>S.pieces.includes(x)));
   progress();
 }
@@ -814,7 +834,7 @@ $("#lastPiece").onclick=()=>{
 
 /* ===== LEVEL 8 ===== */
 MILES.forEach((m,i)=>{const b=document.createElement("button");b.className="ms"+(i===0?" on":"");
- b.innerHTML=`<img src="img/${m.img}.jpg?v=20261108" alt="${m.t}" loading="lazy"><div class="b"><div class="d">${m.d}</div><h3>${i+1}. ${m.t}</h3><div class="more"><b>系統給你：</b>${m.c}<br><b>你要做：</b>${m.a}<br><b>你會得到：</b>${m.o}</div></div>`;
+ b.innerHTML=`<img src="img/${m.img}.jpg?v=20261108" alt="${m.t}" loading="lazy"><div class="b"><div class="d">${m.d}</div><h3>${i+1}. ${m.t}</h3><div class="more"><p><b>系統給你</b>${m.c}</p><p><b>你要做</b>${m.a}</p><p><b>你會得到</b>${m.o}</p></div></div>`;
  b.onclick=()=>b.classList.toggle("on");$("#tl").appendChild(b)});
 
 /* ===== LEVEL 9 ===== */
