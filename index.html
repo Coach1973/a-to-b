@@ -166,6 +166,10 @@ input.field:focus{outline:none;border-color:var(--gold)}
 .flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:28px;display:flex;flex-direction:column}
 .flip .f{background:radial-gradient(circle at 50% 30%,rgba(240,184,74,.3),rgba(15,42,46,.95) 70%);border:2px dashed var(--gold);align-items:center;justify-content:center;text-align:center}
 .flip .f .big{font-size:76px;line-height:1}
+.flip .f.pic{padding:0;overflow:hidden;border-style:solid;justify-content:flex-end;align-items:stretch}
+.flip .f.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flip .f.pic .cap{position:relative;padding:60px 20px 20px;background:linear-gradient(180deg,transparent,rgba(5,14,16,.92));text-align:center}
+.flip .f.pic .cap h3{margin:0 0 4px;font-size:28px}.flip .f.pic .cap p{margin:0;font-size:20px;color:var(--gold2)}
 .flip .f h3{margin-top:14px}
 .flip .bk{transform:rotateY(180deg);background:linear-gradient(160deg,#fbf5e8,#efe2c4);color:#2c2414;border:2px solid var(--gold)}
 .flip .bk h3{color:#7a3d0a}
@@ -469,21 +473,21 @@ footer .small{color:var(--muted)}
     </div>
     <div class="grid g3" id="puzzleGrid">
       <button class="flip" data-p="1"><div class="in">
-        <div class="f"><div class="big">🤝</div><h3>拼圖一</h3><p>點我翻開</p></div>
+        <div class="f pic"><img src="img/puzzle_clients.jpg?v=20261108b" alt="拼圖一的插畫" width="1000" height="1000" decoding="async"><div class="cap"><h3>拼圖一</h3><p>點我翻開</p></div></div>
         <div class="bk"><h3>客戶在哪裡？</h3>
           <p>團隊裡的會員夥伴，本身就是客戶群：協會會長、社團社長、理事長……他們在任時能拍板，卸任後也能推薦繼任者。</p>
           <p>關鍵是：他們得先<strong>懂你能解決什麼問題</strong>，才知道為什麼要把客戶介紹給你。</p>
           <div class="tag">✓ 已收進背包</div></div>
       </div></button>
       <button class="flip" data-p="2"><div class="in">
-        <div class="f"><div class="big">🛠️</div><h3>拼圖二</h3><p>點我翻開</p></div>
+        <div class="f pic"><img src="img/puzzle_talent.jpg?v=20261108b" alt="拼圖二的插畫" width="1000" height="1000" decoding="async"><div class="cap"><h3>拼圖二</h3><p>點我翻開</p></div></div>
         <div class="bk"><h3>人才在哪裡？</h3>
           <p>每一位人才，都是自己花了三年、五年、甚至二十年練出來的專業。</p>
           <p>能把他們「請到身邊」，你才消化得了接下來的大案子——這是最重要的資源。</p>
           <div class="tag">✓ 已收進背包</div></div>
       </div></button>
       <button class="flip" data-p="3"><div class="in">
-        <div class="f"><div class="big">🌟</div><h3>拼圖三</h3><p>點我翻開</p></div>
+        <div class="f pic"><img src="img/puzzle_mentor.jpg?v=20261108b" alt="拼圖三的插畫" width="1000" height="1000" decoding="async"><div class="cap"><h3>拼圖三</h3><p>點我翻開</p></div></div>
         <div class="bk"><h3>伯樂在哪裡？</h3>
           <p>有信任基礎的伯樂，在你想做一件事時會說：「好，我們成軍。」</p>
           <p>有人很會找人、有人做行銷、有人有資源，大家一分工，事情很快就成了。</p>
