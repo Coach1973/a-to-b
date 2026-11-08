@@ -38,6 +38,11 @@ section.level:nth-of-type(even){background:linear-gradient(180deg,#0f2a2e 0%,#0d
 /* ---------- HUD ---------- */
 .hud{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(9,22,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .5s}
 .hud.on{transform:none}
+.hud .totop{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--gold2);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.hud .totop:hover{background:rgba(255,255,255,.18)}
+@media (max-width:600px){.hud .totop{display:none}}
+.fabtop{position:fixed;right:16px;bottom:16px;z-index:55;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(9,22,24,.9);color:var(--gold2);font-size:22px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.fabtop.on{opacity:1;pointer-events:auto}
 .hud .row{display:flex;align-items:center;gap:18px;max-width:1280px;margin:0 auto;padding:8px 20px}
 .hud .track{flex:1;position:relative;height:44px;min-width:120px}
 .hud .track .rail{position:absolute;left:34px;right:34px;top:20px;height:5px;border-radius:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 10px,transparent 10px 18px)}
@@ -294,8 +299,11 @@ footer .small{color:var(--muted)}
       <div class="pc" id="pc4" title="大樹教練">🌳</div>
     </div>
     <div class="pct" id="hudPct">距 B 點 100%</div>
+    <button class="totop" type="button" onclick="smooth(0)" aria-label="回到頁面最上方">↑ 回頂端</button>
   </div>
 </div>
+
+<button class="fabtop" id="fabTop" type="button" onclick="smooth(0)" aria-label="回到頁面最上方" title="回到頂端">↑</button>
 
 <!-- HERO -->
 <header class="hero" id="s0">
@@ -489,8 +497,8 @@ footer .small{color:var(--muted)}
     <h3>功能 → 特色 → 你得到的成果</h3>
     <div class="ftable">
       <div class="frow head"><div>模組</div><div>具體功能</div><div>核心特色</div><div>商業成果</div></div>
-      <div class="frow"><div class="k" data-h="模組">席位保護</div><div data-h="具體功能">一業一家排他、嚴格行業審查</div><div data-h="核心特色">零內耗競價，團隊內該產業商機獨家流向你</div><div class="c3" data-h="商業成果">建立區域市場優勢，大幅降低獲客成本</div></div>
-      <div class="frow"><div class="k" data-h="模組">引薦機制</div><div data-h="具體功能">每週 60 秒商業簡報＋焦點主題演講</div><div data-h="核心特色">結構化訓練，數十位跨界老闆替你精準介紹</div><div class="c3" data-h="商業成果">告別陌生拜訪，穩定獲得高成交率的暖名單</div></div>
+      <div class="frow"><div class="k" data-h="模組">席位保護</div><div data-h="具體功能">一個專業類別一個代表、嚴格行業審查</div><div data-h="核心特色">零內耗競價，團隊內該產業商機獨家流向你</div><div class="c3" data-h="商業成果">建立區域市場優勢，大幅降低獲客成本</div></div>
+      <div class="frow"><div class="k" data-h="模組">引薦機制</div><div data-h="具體功能">每週 30 秒商業簡報＋焦點主題演講</div><div data-h="核心特色">結構化訓練，數十位跨界老闆替你精準介紹</div><div class="c3" data-h="商業成果">告別陌生拜訪，穩定獲得高成交率的暖名單</div></div>
       <div class="frow"><div class="k" data-h="模組">深度鏈結</div><div data-h="具體功能">每週結構化 1 對 1 深度商務對話</div><div data-h="核心特色">解析彼此商業模式、人脈與目標客群</div><div class="c3" data-h="商業成果">發掘隱藏大單，組成跨產業異業結盟</div></div>
       <div class="frow"><div class="k" data-h="模組">持續進化</div><div data-h="具體功能">全球培訓學院＋導師機制</div><div data-h="核心特色">把 40 年引薦哲學變成日常習慣</div><div class="c3" data-h="商業成果">溝通與領導力升級，品牌影響力倍增</div></div>
     </div>
@@ -513,7 +521,7 @@ footer .small{color:var(--muted)}
       <div class="frame rise"><img src="img/big_tree.jpg" alt="一棵大榕樹下聚集的顧問與專業人士團隊，教練伸手迎接新夥伴" loading="lazy"></div>
       <div>
         <div class="reason rise"><div class="num">1</div><div><h3>真的有一支顧問師天團</h3><p>不是空口說資源。我們有真正遇得到、聊得上、願意出手的顧問與各領域高手，一起組成<a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">顧問師天團・人才軍火庫</a>。</p></div></div>
-        <div class="reason rise"><div class="num">2</div><div><h3>大樹教練親自出面，團隊持續跟進</h3><p>第一次談話，大樹教練都會親自出面。之後團隊持續跟進、持續傳遞你的資訊——夥伴越懂你，才越敢把客戶交給你。</p></div></div>
+        <div class="reason rise"><div class="num">2</div><div><h3>我們擁有一整個區域數百位人才軍火庫，並且大量使用 AI 來作為輔助。</h3><p>人脈資源是整個區域的規模，再加上 AI 協助，持續傳遞你的資訊——夥伴越懂你，才越敢把客戶交給你。</p></div></div>
         <div class="reason rise"><div class="num">3</div><div><h3>只做「你的」事業，不做虛的</h3><p>我們不叫你來做別人的事業。你來這裡，是讓一整個團隊陪你發展你的事業、你的夢想。真心誠意，不是虛無縹緲。</p></div></div>
         <div class="reason rise"><div class="num">4</div><div><h3>見過真正的規模，就不會被包裝迷惑</h3><p>在這個框架裡，你會接觸到真正有規模的企業家，眼界被打開，你會更清楚什麼是實在的商務、什麼只是換個包裝。</p></div></div>
       </div>
@@ -627,13 +635,13 @@ const TRIES=[
  {ic:"🍸",t:"參加各種社交場合發名片",m:"收了 200 張名片，下次見面可能是明年。沒有人會替你開口。",e:25}
 ];
 const MILES=[
- {img:"m1_position",d:"第 1–30 天",t:"定位期",c:"新手領航護照、導師輔導、商務訴求打磨指南",a:"完成精準 60 秒簡報，釐清理想客戶輪廓",o:"團隊夥伴一聽就懂，能精準轉述你"},
+ {img:"m1_position",d:"第 1–30 天",t:"定位期",c:"新手領航護照、導師輔導、商務訴求打磨指南",a:"完成精準 30 秒簡報，釐清理想客戶輪廓",o:"團隊夥伴一聽就懂，能精準轉述你"},
  {img:"m2_link",d:"第 31–60 天",t:"鏈結期",c:"1 對 1 訪談架構表、人脈盤點工具包",a:"每週與不同核心成員完成深度 1 對 1",o:"建立跨產業信任，發掘客戶重疊商機"},
  {img:"m3_flywheel",d:"第 61–90 天",t:"飛輪期",c:"主講人焦點專題演講平台、產業合作鏈配對",a:"做 8–10 分鐘深度展示，發布重大商務需求",o:"引薦飛輪啟動，持續收到高品質引薦"},
  {img:"m4_multiply",d:"第 91–180 天",t:"倍增期",c:"跨分會商務對接、大型聯合商務論壇資源",a:"籌組「商業合作圈 Power Team」聯合接單",o:"跨入高客單大型專案，獲客渠道自主化"}
 ];
 const SPOTS=[
- {x:68,y:36,t:"每週 60 秒商業簡報",d:"每位會員每週有 60 秒，把「我能解決什麼問題、我要找什麼客戶」講清楚。數十位老闆聽懂之後，就能在他們的市場裡替你開口。"},
+ {x:68,y:36,t:"每週 30 秒商業簡報",d:"每位會員每週有 30 秒，把「我能解決什麼問題、我要找什麼客戶」講清楚。數十位老闆聽懂之後，就能在他們的市場裡替你開口。"},
  {x:8,y:38,t:"一業一席，獨家席位",d:"主廚、律師、醫師、建築師……每個專業類別只允許一位代表。團隊內該領域的需求與引薦，全部流向你，沒有同業內耗。"},
  {x:22,y:52,t:"嚴格篩選・付出者收穫",d:"必須經過書面申請、資格審查與面試。只想索取的人進不來；先為別人創造價值，別人也會竭力為你引薦。"},
  {x:83,y:18,t:"焦點主題演講",d:"輪到你當主講人時，有 8–10 分鐘深度展示你的事業與重大需求，讓全場真正理解你。"},
@@ -801,7 +809,7 @@ addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;
 
 /* hero parallax + hud */
 let tick=false;addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{
-  const p=Math.min(1,scrollY/innerHeight);$("#heroBg").style.setProperty("--p",p);$("#hud").classList.toggle("on",scrollY>innerHeight*.5);tick=false})},{passive:true});
+  const p=Math.min(1,scrollY/innerHeight);$("#heroBg").style.setProperty("--p",p);$("#hud").classList.toggle("on",scrollY>innerHeight*.5);$("#fabTop").classList.toggle("on",scrollY>innerHeight*.5);tick=false})},{passive:true});
 
 /* rise */
 const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}}),{threshold:0,rootMargin:"0px 0px -8% 0px"});
