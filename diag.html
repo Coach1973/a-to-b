@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圖片診斷頁</title>
+<style>body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:#0d1f22;color:#eee;margin:0;padding:20px;font-size:18px;line-height:1.6}
+h1{font-size:26px}#sum{font-size:28px;font-weight:700;padding:14px 18px;border-radius:12px;margin:14px 0}.ok{background:#1b5e3a}.bad{background:#8a2a22}.wait{background:#444}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid #345;padding:6px 8px;text-align:left}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:20px}.g img{width:100%;aspect-ratio:1;object-fit:cover;background:#222;border-radius:8px}
+small{color:#9ab}</style></head><body>
+<h1>圖片診斷頁（A 到 B）</h1>
+<div id="sum" class="wait">測試中，請稍等 10 秒…</div>
+<p id="env"></p>
+<table><thead><tr><th>圖片</th><th>用 fetch 要檔案</th><th>用圖片標籤載入</th></tr></thead><tbody id="rows"></tbody></table>
+<p>下面是最陽春的直接顯示（沒有任何特效、沒有延遲載入）：</p>
+<div class="g" id="g"></div>
+<script>
+const names=["pain_famine","pain_budget","pain_solo","pain_alone","pain_price","pain_unclear","pain_trust","pain_content","pain_oneoff","pain_leads","pain_tech","pain_cashflow","pain_talent","pain_same","pain_ceiling","pain_partner","a_point"];
+const V="?v=20261108&d="+Date.now();
+document.getElementById("env").innerHTML="<small>瀏覽器："+navigator.userAgent+"</small>";
+const rows=document.getElementById("rows"),g=document.getElementById("g");
+let done=0,bad=[];
+function fin(){if(++done<names.length)return;const s=document.getElementById("sum");
+ if(!bad.length){s.className="ok";s.textContent="✅ 全部 "+names.length+" 張都測試成功（如果網頁還是看不到，問題在網頁顯示，不在網路）"}
+ else{s.className="bad";s.textContent="❌ 失敗 "+bad.length+" 張："+bad.join("、")}}
+names.forEach(n=>{
+ const tr=document.createElement("tr");tr.innerHTML="<td>"+n+".jpg</td><td>…</td><td>…</td>";rows.appendChild(tr);
+ const url="img/"+n+".jpg"+V;let a=false,b=false,ra="",rb="";
+ const check=()=>{if(a&&b){tr.children[1].textContent=ra;tr.children[2].textContent=rb;if(!ra.startsWith("✅")||!rb.startsWith("✅"))bad.push(n);fin()}};
+ fetch(url,{cache:"no-store"}).then(r=>r.blob().then(x=>{ra=r.ok?"✅ "+r.status+"，"+Math.round(x.size/1024)+" KB":"❌ 狀態 "+r.status;a=true;check()})).catch(e=>{ra="❌ 被擋或連不上（"+e.message+"）";a=true;check()});
+ const im=new Image();im.onload=()=>{rb="✅ "+im.naturalWidth+"×"+im.naturalHeight;b=true;check()};im.onerror=()=>{rb="❌ 載入失敗";b=true;check()};im.src=url;
+ const gi=document.createElement("img");gi.src=url;gi.alt=n;g.appendChild(gi);
+});
+</script></body></html>
