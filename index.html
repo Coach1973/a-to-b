@@ -279,6 +279,28 @@ footer .small{color:var(--muted)}
 .presenter{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:8px}
 .presenter button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(9,22,24,.85);color:var(--gold2);font-size:22px}
 .reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:20px}
+/* flip cards (level 2): 不用 3D 轉換，避免部分 Windows 顯示卡把圖吃掉 */
+.fc{position:relative;cursor:pointer;outline:none;aspect-ratio:4/5;min-height:300px}
+.ff{position:absolute;inset:0;border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.12);background:var(--card)}
+.fc .back{display:none}
+.fc.flipped .back{display:flex}
+.fc.flipped .front{display:none}
+.fc.pop .ff{animation:cardpop .35s ease}
+@keyframes cardpop{0%{transform:scaleX(.82);opacity:.5}100%{transform:none;opacity:1}}
+.fc:hover .ff,.fc:focus-visible .ff{border-color:rgba(240,184,74,.6)}
+.fc.on .ff{border-color:var(--red);box-shadow:0 0 0 4px rgba(226,72,59,.25)}
+.ff.front img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.85)}
+.fc:hover .front img{filter:none}
+.ff .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(180deg,transparent,rgba(5,14,16,.92))}
+.ff .cap h3{font-size:22px;margin:0 0 4px}.ff .cap .hint{font-size:15px;color:var(--gold2)}
+.ff .tick{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);border:2px solid #fff;display:grid;place-items:center;font-size:20px;color:transparent}
+.fc.on .tick{background:var(--red);border-color:var(--red);color:#fff}
+.ff.back{padding:18px 16px;flex-direction:column;gap:10px;overflow:auto;background:linear-gradient(160deg,#16363b,#0d1f22)}
+.ff.back h3{font-size:22px;margin:0;color:var(--gold2)}.ff.back p{font-size:17px;margin:0;color:var(--text);line-height:1.55}
+.ff.back .cost{color:#ff9a8d;font-size:16px}
+.ff.back .mine{margin-top:auto;border:2px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:10px 14px;font-size:16px;cursor:pointer}
+.fc.on .mine{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:640px){#painGrid{grid-template-columns:1fr 1fr!important;gap:12px}.fc{min-height:270px}.ff .cap h3{font-size:17px}.ff.back h3{font-size:18px}.ff.back p{font-size:14px}.ff.back .cost{font-size:13px}.ff.back .mine{font-size:14px;padding:8px 10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
@@ -340,7 +362,7 @@ footer .small{color:var(--muted)}
       <div>
         <div class="eyebrow"><b>第 2 關</b> 問題一：你現在處於什麼階段？</div>
         <h2 class="rise">歡迎來到 <span style="color:#ff7a6c">A 點</span></h2>
-        <p class="lead rise">多數<span class="who">企業主</span>卡住，早就不是「專業不夠」，而是<strong style="color:#fff">缺少把專業變成穩定、高價值客源的系統</strong>。下面四張卡，哪幾張說中了你？（可複選）</p>
+        <p class="lead rise">多數<span class="who">企業主</span>卡住，早就不是「專業不夠」，而是<strong style="color:#fff">缺少把專業變成穩定、高價值客源的系統</strong>。下面 16 張牌卡，點一下翻面，哪幾張說中了你？（可複選）</p>
       </div>
     </div>
     <div class="grid g4" style="margin-top:40px" id="painGrid"></div>
@@ -620,7 +642,19 @@ const PAINS=[
  {img:"pain_famine",t:"飢飽交替",d:"這個月忙到爆，下個月門可羅雀，一直在焦慮下一個客戶在哪。",cost:"案源忽冷忽熱，固定成本卻一毛不少",w:28},
  {img:"pain_ads",t:"廣告越燒越貴",d:"演算法一改，點擊成本暴增；陌生客戶不信任，成交拖很久。",cost:"白白耗損大筆行銷預算，依然缺少優質名單",w:26},
  {img:"pain_solo",t:"一人當十人用",d:"業務、行銷、營運、交付全包，沒時間做高客單的旗艦產品。",cost:"營收被你一個人的時間體力鎖死",w:24},
- {img:"pain_alone",t:"沒有智囊團",d:"財務、法律、行銷、科技……想跨界接大案，身邊卻沒有人。",cost:"錯失承接大型整合專案的入場券",w:22}
+ {img:"pain_alone",t:"沒有智囊團",d:"財務、法律、行銷、科技……想跨界接大案，身邊卻沒有人。",cost:"錯失承接大型整合專案的入場券",w:22},
+ {img:"pain_price",t:"客戶只比價",d:"客戶開口先問「能不能再便宜一點？」，不談價值只比數字。",cost:"利潤被壓縮，好客戶被價格戰趕走",w:9},
+ {img:"pain_unclear",t:"說不清楚自己賣什麼",d:"介紹了半天，客戶還是不懂你跟別人差在哪、為什麼該找你。",cost:"說不清楚，客戶就不會替你開口轉介紹",w:9},
+ {img:"pain_trust",t:"陌生人不信任你",d:"陌生人對你半信半疑，沒有人替你背書，成交拖很久。",cost:"每筆生意都要從零建立信任，成本高、速度慢",w:9},
+ {img:"pain_content",t:"內容做了沒人看",d:"天天發文拍片，按讚不少，真正私訊詢問的人卻很少。",cost:"耗掉大量時間體力，換不到穩定客源",w:9},
+ {img:"pain_oneoff",t:"客人買一次就消失",d:"客人買完一次就不見，沒有回購，也沒人主動幫你介紹。",cost:"永遠在找新客人，老客人的價值白白流失",w:9},
+ {img:"pain_leads",t:"名單收了接不住",d:"名片收了一疊、詢問也不少，卻沒時間跟進，最後都石沉大海。",cost:"明明有機會，卻一筆一筆從手上溜走",w:9},
+ {img:"pain_tech",t:"AI 和科技跟不上",d:"AI、新工具一波接一波，不知道從哪開始，怕花錢又怕落後。",cost:"效率被同業拉開，人力成本越墊越高",w:9},
+ {img:"pain_cashflow",t:"現金流卡卡",d:"收款拖延、固定支出照付，一到月底就神經緊繃。",cost:"不敢投資成長，只能先顧眼前的洞",w:9},
+ {img:"pain_talent",t:"找不到合適的人才",d:"想找得力的人幫忙，卻請不到、留不住，事情又回到自己身上。",cost:"事業被你一個人的能力上限卡住",w:9},
+ {img:"pain_same",t:"同質化，沒有差異",d:"同行都在做一樣的事、一樣的價格，客戶看不出你的不同。",cost:"沒有差異，就只能被迫比價削價",w:9},
+ {img:"pain_ceiling",t:"業績卡在天花板",d:"客戶永遠是同一批人，業績好像撞到天花板，怎麼拚都過不去。",cost:"市場很大，你卻只在一個小圈圈裡打轉",w:9},
+ {img:"pain_partner",t:"想合作卻怕遇到不對的人",d:"想找人合作，卻不知道誰可靠，怕被騙、怕浪費時間。",cost:"錯失互補合作的大機會，只能繼續單打獨鬥",w:9}
 ];
 const VISIONS=[
  {t:"🔁 穩定可預期的暖名單",d:"每週都有互信的夥伴，主動把已經教育好、信任過的客戶交到你手上。",s:"每週穩定收到暖名單"},
@@ -678,12 +712,17 @@ $("#nameIn").oninput=e=>{S.name=e.target.value.trim();save();personalize()};
 $("#roleGo").onclick=()=>go("s2");
 
 /* ===== LEVEL 2 ===== */
-PAINS.forEach((p,i)=>{const b=document.createElement("button");b.className="pick";b.innerHTML=`<span class="tick">✓</span><img src="img/${p.img}.jpg?v=20261108" alt="${p.t}" loading="lazy"><div class="body"><h3>${p.t}</h3><p>${p.d}</p></div>`;
- b.onclick=()=>{S.pains=S.pains.includes(i)?S.pains.filter(x=>x!==i):[...S.pains,i];save();renderPains()};$("#painGrid").appendChild(b)});
+PAINS.forEach((p,i)=>{const c=document.createElement("div");c.className="fc";c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label",p.t+"，點一下翻面");
+ c.innerHTML=`<div class="ff front"><img src="img/${p.img}.jpg?v=20261108" alt="${p.t}" width="1254" height="1254" decoding="async"><div class="cap"><h3>${p.t}</h3><span class="hint">👆 點一下翻面</span></div><span class="tick">✓</span></div><div class="ff back"><h3>${p.t}</h3><p>${p.d}</p><p class="cost">⏳ 代價：${p.cost}</p><button type="button" class="mine">✓ 說中我了</button></div>`;
+ const img=c.querySelector("img");let tried=0;img.onerror=()=>{if(tried++<2){img.src=`img/${p.img}.jpg?v=20261108&r=${tried}`}};
+ const flip=()=>{c.classList.toggle("flipped");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")};
+ c.addEventListener("click",e=>{if(e.target.closest(".mine"))return;flip()});
+ c.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.target.closest(".mine")){e.preventDefault();flip()}});
+ c.querySelector(".mine").onclick=e=>{e.stopPropagation();S.pains=S.pains.includes(i)?S.pains.filter(x=>x!==i):[...S.pains,i];save();renderPains()};$("#painGrid").appendChild(c)});
 function renderPains(){
-  $$("#painGrid .pick").forEach((b,i)=>b.classList.toggle("on",S.pains.includes(i)));
+  $$("#painGrid .fc").forEach((b,i)=>{const on=S.pains.includes(i);b.classList.toggle("on",on);b.querySelector(".mine").textContent=on?"✓ 已選：說中我了（再按取消）":"✓ 說中我了"});
   const has=S.pains.length>0;$("#painResult").classList.toggle("show",has);$("#painGo").disabled=!has;
-  const w=S.pains.reduce((a,i)=>a+PAINS[i].w,0);$("#costMeter").style.width=w+"%";
+  const w=Math.min(100,S.pains.reduce((a,i)=>a+PAINS[i].w,0));$("#costMeter").style.width=w+"%";
   $("#costLabel").textContent=`停滯指數 ${w} / 100 —— 每多待一年，這些代價就累積一次：`;
   $("#costList").innerHTML=S.pains.map(i=>`<li>${PAINS[i].t} → <b>${PAINS[i].cost}</b></li>`).join("");
   progress();
