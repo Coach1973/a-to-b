@@ -309,12 +309,25 @@ footer .small{color:var(--muted)}
 .flip .bk .back-hint{margin-top:auto;font-size:20px;font-weight:900;color:#4a2400;background:#fff8e6;border:2px dashed #1f6a6f;border-radius:12px;padding:8px 12px}
 .flip .bk .tag{margin-top:12px}
 .ff .tick{cursor:pointer}
-.stagemap{background:#081416;border-bottom:1px solid var(--line);padding:22px 0}
-.stagemap .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
-.stagemap a{font-size:20px;color:var(--text);text-decoration:none;border:1px solid rgba(240,184,74,.45);border-radius:999px;padding:8px 16px;background:var(--card)}
-.stagemap a:hover{border-color:var(--gold);color:var(--gold2)}
-.stagemap .ab{font-family:var(--serif);font-weight:900;font-size:30px;color:#ff7a6c}
-.stagemap .ab.b{color:#8fb0ff}
+/* 固定進度列 A→B */
+.abbar{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(8,20,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.abbar .row{display:flex;align-items:center;gap:8px;max-width:1100px;margin:0 auto;padding:8px 12px}
+.abbar .ab{font-family:var(--serif);font-weight:900;font-size:26px;color:#ff7a6c;flex:none}
+.abbar .ab.b{color:#8fb0ff}
+.abbar .track{position:relative;flex:1;display:flex;justify-content:space-between;align-items:center}
+.abbar .track:before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(255,255,255,.18);transform:translateY(-50%)}
+.abbar .fill{position:absolute;left:0;top:50%;height:3px;width:0;background:linear-gradient(90deg,#ff7a6c,var(--gold));transform:translateY(-50%);transition:width .3s}
+.abbar .nd{position:relative;width:32px;height:32px;border-radius:50%;border:2px solid rgba(240,184,74,.5);background:#0d1f22;color:var(--text);font-size:17px;font-weight:700;cursor:pointer;padding:0}
+.abbar .nd.done{background:rgba(240,184,74,.3)}
+.abbar .nd.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold2);transform:scale(1.2)}
+.abbar .menu{flex:none;width:38px;height:36px;border:1px solid rgba(240,184,74,.5);border-radius:8px;background:var(--card);color:var(--text);font-size:22px;cursor:pointer}
+.abbar .list{display:none;max-width:1100px;margin:0 auto;padding:6px 12px 12px;flex-direction:column;gap:6px}
+.abbar.open .list{display:flex}
+.abbar .list a{font-size:20px;color:var(--text);text-decoration:none;border:1px solid rgba(240,184,74,.35);border-radius:10px;padding:8px 14px;background:var(--card)}
+.abbar .list a.on{border-color:var(--gold);color:var(--gold2)}
+.abbar .list a b{display:inline-block;min-width:1.6em;color:var(--gold)}
+html{scroll-padding-top:64px}
+@media(max-width:600px){.abbar .nd{width:26px;height:26px;font-size:14px}.abbar .ab{font-size:22px}}
 </style>
 </head>
 <body>
@@ -340,6 +353,7 @@ footer .small{color:var(--muted)}
 
 <button class="fabtop" id="fabTop" type="button" onclick="smooth(0)" aria-label="回到頁面最上方" title="回到頂端">↑</button>
 
+<div class="abbar" id="abBar" role="navigation" aria-label="A 到 B 進度"><div class="row"><span class="ab">A</span><div class="track"><div class="fill" id="abFill"></div><button class="nd" data-t="s1" aria-label="第1關 建立身份">1</button><button class="nd" data-t="s2" aria-label="第2關 A 點">2</button><button class="nd" data-t="s3" aria-label="第3關 B 點">3</button><button class="nd" data-t="s4" aria-label="第4關 差距與自己搭橋">4</button><button class="nd" data-t="s5" aria-label="第5關 三塊拼圖">5</button><button class="nd" data-t="s6" aria-label="第6關 為什麼是 BNI">6</button><button class="nd" data-t="s7" aria-label="第7關 為什麼是大樹">7</button><button class="nd" data-t="s8" aria-label="第8關 過橋路線圖">8</button><button class="nd" data-t="s9" aria-label="第9關 承諾與席位">9</button></div><span class="ab b">B</span><button class="menu" id="abMenu" type="button" aria-label="展開關卡選單" aria-expanded="false">☰</button></div><div class="list"><a href="#s1" data-go="s1"><b>1</b>第1關 建立身份</a><a href="#s2" data-go="s2"><b>2</b>第2關 A 點</a><a href="#s3" data-go="s3"><b>3</b>第3關 B 點</a><a href="#s4" data-go="s4"><b>4</b>第4關 差距與自己搭橋</a><a href="#s5" data-go="s5"><b>5</b>第5關 三塊拼圖</a><a href="#s6" data-go="s6"><b>6</b>第6關 為什麼是 BNI</a><a href="#s7" data-go="s7"><b>7</b>第7關 為什麼是大樹</a><a href="#s8" data-go="s8"><b>8</b>第8關 過橋路線圖</a><a href="#s9" data-go="s9"><b>9</b>最終關 承諾與席位</a></div></div>
 <!-- HERO -->
 <header class="hero" id="s0">
   <div class="bg" id="heroBg" role="img" aria-label="站在懸崖 A 點的創業者，望向對岸發光的 B 點城市，中間是一座斷橋"></div>
@@ -352,11 +366,6 @@ footer .small{color:var(--muted)}
   </div>
 </header>
 
-<nav class="stagemap" aria-label="關卡地圖"><div class="wrap">
-  <span class="ab">A</span>
-  <a href="#s1">第一關 建立身份</a><a href="#s2">第二關 A 點</a><a href="#s3">第三關 B 點</a><a href="#s4">第四關 差距與自己搭橋</a><a href="#s5">第五關 三塊拼圖</a><a href="#s6">第六關 為什麼是 BNI</a><a href="#s7">第七關 為什麼是大樹</a><a href="#s8">第八關 過橋路線圖</a><a href="#s9">最終關 承諾與席位</a>
-  <span class="ab b">B</span>
-</div></nav>
 
 <main>
 <!-- LEVEL 1: choose role -->
@@ -890,6 +899,18 @@ if(S.role){$$("#roleChips .chip").forEach(c=>c.classList.toggle("on",c.textConte
 personalize();renderPains();renderVision();renderTries(null);renderPuzzle();renderCommit();
 if(S.pieces.includes(4))$("#reveal").classList.add("on");
 progress();
+
+/* ===== 固定 A→B 進度列 ===== */
+(function(){const bar=document.getElementById("abBar"),nds=[...bar.querySelectorAll(".nd")],links=[...bar.querySelectorAll(".list a")],fill=document.getElementById("abFill"),mb=document.getElementById("abMenu");
+const ids=nds.map(n=>n.dataset.t);
+function upd(){const y=scrollY+innerHeight*.4;let cur=-1;ids.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top+scrollY<=y)cur=i});
+nds.forEach((n,i)=>{n.classList.toggle("on",i===cur);n.classList.toggle("done",i<cur)});links.forEach((a,i)=>a.classList.toggle("on",i===cur));
+fill.style.width=(cur<0?0:cur/(ids.length-1)*100)+"%"}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+nds.forEach(n=>n.addEventListener("click",()=>go(n.dataset.t)));
+mb.addEventListener("click",()=>{const o=bar.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
+links.forEach(a=>a.addEventListener("click",()=>{bar.classList.remove("open");mb.setAttribute("aria-expanded","false")}));
+})();
 </script>
 </body>
 </html>
