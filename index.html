@@ -425,7 +425,7 @@ footer .small{color:var(--muted)}
         <text x="212" y="360" text-anchor="start" fill="#ffd98a" font-size="27">缺少的拼圖？</text>
       </svg>
     </div>
-    <p class="lead rise">先別急著聽答案。<strong style="color:#fff">試著自己搭一次橋</strong>——這也是大多數老闆這幾年做過的事。</p>
+    <p class="lead rise">先別急著聽答案。<strong style="color:#fff">試著自己搭一次橋</strong>——這也是大多數老闆這幾年做過的事。下面這些方法，你試過哪幾個？每一個都點點看。</p>
 
     <div class="bridgeGame" style="margin-top:30px">
       <div class="inner">
@@ -433,7 +433,7 @@ footer .small{color:var(--muted)}
         <div class="energy"><span>體力</span><div class="meter"><i id="energy"></i></div><span id="energyN">100</span></div>
         <div class="planks" id="planks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="tries" id="tries"></div>
-        <div class="toast" id="toast">點一個方法，試試看能不能過橋。</div>
+        <div class="toast" id="toast">點一個你試過的方法，看看能不能過橋。</div>
       </div>
     </div>
 
@@ -663,10 +663,17 @@ const VISIONS=[
  {t:"🕊️ 找回時間自由",d:"獲客交給引薦網絡驅動，你專心研發、交付、帶團隊。",s:"把時間拿回來"}
 ];
 const TRIES=[
- {ic:"📱",t:"拼命發貼文、拍影片",m:"你做了 90 支影片……觸及很好看，但詢問的人都在比價。橋板斷了一塊。",e:25},
- {ic:"💸",t:"砸錢投廣告",m:"預算花完那天，客源也跟著停了。陌生人對你還是半信半疑。又斷了一塊。",e:25},
- {ic:"📚",t:"再去上幾堂行銷課",m:"筆記寫滿三本，回家自己種……菜籽還在抽屜裡。橋還是搭不起來。",e:25},
- {ic:"🍸",t:"參加各種社交場合發名片",m:"收了 200 張名片，下次見面可能是明年。沒有人會替你開口。",e:25}
+ {ic:"📱",t:"拼命發貼文、拍影片",m:"你做了 90 支影片……觸及很好看，但詢問的人都在比價。橋板斷了一塊。",e:13},
+ {ic:"💸",t:"砸錢投廣告",m:"預算花完那天，客源也跟著停了。陌生人對你還是半信半疑。又斷了一塊。",e:13},
+ {ic:"📚",t:"再去上幾堂行銷課",m:"筆記寫滿三本，回家自己種……菜籽還在抽屜裡。橋還是搭不起來。",e:13},
+ {ic:"🍸",t:"參加各種社交場合發名片",m:"收了 200 張名片，下次見面可能是明年。沒有人會替你開口。",e:13},
+ {ic:"🏷️",t:"降價促銷、送贈品",m:"客人是來了，但都衝著折扣。下一次他們還在等下一檔活動，利潤越來越薄。又斷了一塊。",e:13},
+ {ic:"🤖",t:"自己學 AI 工具",m:"學了十幾個工具，每個都玩一下，卻沒有一個真的接上你的客戶流程。橋板還是只有零星幾塊。",e:13},
+ {ic:"🧑‍💼",t:"請業務員或外包行銷",m:"請了人，教不會、留不住；外包做出來的東西，客戶感受不到「你」。錢花了，橋沒有變長。",e:13},
+ {ic:"🎨",t:"重做網站、LOGO、品牌形象",m:"網站改了三次，LOGO 換了兩版。客戶來看一次，還是說不出你跟別人哪裡不一樣。",e:13},
+ {ic:"🙏",t:"拜託朋友幫忙介紹",m:"朋友很想幫你，但說不出你到底在找什麼客戶。介紹來的人，常常不是你要的那一種。",e:13},
+ {ic:"👥",t:"加入很多社群、各種群組",m:"進了二十個群，大家都在貼自己的廣告，沒有人真的在看你。時間花掉了，信任沒累積。",e:13},
+ {ic:"🎁",t:"辦免費講座、送試用",m:"人來了、東西拿了，然後呢？沒有後續的路，免費的人最後還是免費地離開。",e:13}
 ];
 const MILES=[
  {img:"m1_position",d:"第 1–30 天",t:"定位期",c:"新手領航護照、導師輔導、商務訴求打磨指南",a:"完成精準 30 秒簡報，釐清理想客戶輪廓",o:"團隊夥伴一聽就懂，能精準轉述你"},
@@ -690,7 +697,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 function progress(){
   let p=0;
-  if(S.role)p+=8; if(S.pains.length)p+=10; if(S.visions.length)p+=10; if(S.tries.length>=2)p+=10;
+  if(S.role)p+=8; if(S.pains.length)p+=10; if(S.visions.length)p+=10; if(S.tries.length>=3)p+=10;
   p+=S.pieces.filter(x=>x<4).length*12; if(S.pieces.includes(4))p+=12; if(S.commits.length===3)p+=14;
   p=Math.min(100,p);
   $("#hudFill").style.width=`calc((100% - 68px) * ${p/100})`;
@@ -747,10 +754,10 @@ function doTry(i,anim){
 }
 function renderTries(last){
   $$("#tries .try").forEach((b,i)=>b.classList.toggle("used",S.tries.includes(i)));
-  const e=100-S.tries.length*25;$("#energy").style.width=Math.max(e,4)+"%";$("#energyN").textContent=Math.max(e,0);
-  const pl=$$("#planks span");pl.forEach((s,k)=>s.classList.toggle("fall",k<S.tries.length*2));
+  const e=100-S.tries.length*13;$("#energy").style.width=Math.max(e,4)+"%";$("#energyN").textContent=Math.max(e,0);
+  const pl=$$("#planks span");pl.forEach((s,k)=>s.classList.toggle("fall",k<S.tries.length));
   if(last!=null)$("#toast").textContent=TRIES[last].m;
-  if(S.tries.length>=2){$("#soloResult").classList.add("show");if(S.tries.length===4&&last!=null)$("#toast").textContent="體力歸零。你已經很努力了——問題不在努力，在於你一直「一個人」搭。"}
+  if(S.tries.length>=3){$("#soloResult").classList.add("show");if(S.tries.length===8&&last!=null)$("#toast").textContent="體力歸零。你已經很努力了——問題不在努力，在於你一直「一個人」搭。"}
   progress();
 }
 $$("#cook .stage").forEach(b=>b.onclick=()=>{const n=+b.dataset.i;$$("#cook .stage").forEach((s,k)=>s.classList.toggle("on",k<=n))});
